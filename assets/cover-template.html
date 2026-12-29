@@ -1,0 +1,64 @@
+<!doctype html>
+<!--
+头条号 · 深蓝金工程蓝图风海报 · 封面模板
+用法：复制到 cards-<书名简称>/card1-cover.html，替换 {{...}} 占位。
+- 依赖同目录的 poster.css（从 assets/poster.css 复制而来）。
+- 主视觉图：image generate 画金色 3D 静物（纯深蓝底、零文字）→ remove-background 抠成透明 PNG → 裁掉水印残留后放进 generated-images/，用相对路径引用。
+- 封面标题 188px，书名 ≤ 6 个汉字；更长就降到 150px 或拆两行。
+- 尺寸固定 1500×2000（3:4），导出 2 倍得 3000×4000。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{书名}}·01 封面</title>
+<link rel="stylesheet" href="poster.css">
+</head>
+<body>
+<div class="poster cover">
+  <div class="frame"></div>
+  <div class="content">
+    <div class="kicker"><span>READING NOTES · {{一句话定位}}</span><span><b>01</b> / 07</span></div>
+    <div class="hrule"></div>
+
+    <div class="cover-title">
+      <div class="t-back">{{书名}}</div>
+      <div class="t-front">{{书名}}</div>
+    </div>
+    <div class="cover-en">{{ENGLISH TITLE}} · {{作者}}</div>
+    <div class="cover-sub">{{三个关键词 A}} · {{关键词 B}} · {{关键词 C}}</div>
+
+    <div class="hero-anchor">
+      <img src="../generated-images/{{hero-cut.png}}" alt="{{主视觉}}">
+    </div>
+
+    <div class="chips">
+      <div class="chip">
+        <div class="k">01 · {{栏目}}</div>
+        <div class="v">{{拿得住①}}</div>
+        <div class="d">{{补充说明<br>两行以内}}</div>
+      </div>
+      <div class="chip">
+        <div class="k">02 · {{栏目}}</div>
+        <div class="v">{{拿得住②}}</div>
+        <div class="d">{{补充说明<br>两行以内}}</div>
+      </div>
+      <div class="chip">
+        <div class="k">03 · {{栏目}}</div>
+        <div class="v">{{拿得住③}}</div>
+        <div class="d">{{补充说明<br>两行以内}}</div>
+      </div>
+    </div>
+
+    <div class="formula">{{概念}} <span class="eq">=</span> <b>{{要素一}}</b> <span class="eq">+</span> <b>{{要素二}}</b> <span class="eq">+</span> <b>{{要素三}}</b></div>
+
+    <div class="quote centered">{{金句前半，}}<b>{{金句后半。}}</b></div>
+
+    <div class="foot">
+      <div class="mk"><span class="dot"></span><span>《{{书名}}》· {{作者}}</span></div>
+      <span class="ai">AI 生成</span>
+      <span>知识卡片 01 / 07</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
