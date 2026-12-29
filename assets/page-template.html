@@ -1,0 +1,74 @@
+<!doctype html>
+<!--
+头条号 · 深蓝金工程蓝图风海报 · 内容页模板
+用法：复制到 cards-<书名简称>/cardN-xxx.html，替换 {{...}} 占位，并按页面内容换掉 .stack 里的模块（模块清单见 references/版式与规范.md）。
+- 依赖同目录的 poster.css。
+- 版面填满靠 .content 的 zoom：先把 zoom 设 1，导出后用 scripts/check_layout.py 看「内部空档」、scripts/check_footer.py 看页脚，再按注释里的公式放大/缩小。
+  zoom 公式：width = 1332 / Z，height = 1846 / Z（内容区固定 1332×1846）。例如 Z=1.36 → 979.4px / 1357.4px。
+-->
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>{{书名}}·0X {{主题}}</title>
+<link rel="stylesheet" href="poster.css">
+<style>/* fill the 1500x2000 poster */
+  .content { zoom:1.0; width:1332px; height:1846px; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="frame"></div>
+  <div class="content">
+    <div class="kicker"><span>《{{书名}}》· {{栏目}}</span><span><b>0X</b> / 07</span></div>
+    <div class="hrule"></div>
+
+    <header class="head">
+      <h1>{{前半句，}}<em>{{金色强调词}}</em></h1>
+      <p class="sub">{{这一页讲什么：一句人话，20–30 字，<b>关键词加金</b>。}}</p>
+    </header>
+
+    <div class="stack">
+      <!-- 可选：橙色强调条 -->
+      <div class="callout">
+        <span class="lab">{{2–4 字标签}}</span>
+        <span class="txt">{{一句反常识的提醒。<b>加粗的结论放这里。</b>}}</span>
+      </div>
+
+      <!-- 模块 01：可放 .grid2 / .grid3 里的两个小卡，或一个整宽模块 -->
+      <div class="panel">
+        <div class="ph"><span class="no">01</span><h2>{{模块标题}}</h2><span class="tip">{{右侧小标签}}</span></div>
+        <div class="grid2">
+          <div class="panel" style="border-radius:12px;padding:14px 20px;">
+            <div class="ph"><span class="no">02</span><h2>{{小标题}}</h2></div>
+            <p class="tx">{{正文，一两行。}}<b class="g">{{关键词}}</b>。</p>
+            <p class="sm" style="margin-top:6px;">{{一行小字注解}}</p>
+          </div>
+          <div class="panel" style="border-radius:12px;padding:14px 20px;">
+            <div class="ph"><span class="no">03</span><h2>{{小标题}}</h2></div>
+            <p class="tx">{{正文，一两行。}}</p>
+            <p class="sm" style="margin-top:6px;">{{一行小字注解}}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 模块 02：列表 -->
+      <div class="panel">
+        <div class="ph"><span class="no">04</span><h2>{{模块标题}}</h2></div>
+        <ul class="dl">
+          <li>{{要点一}}——<b class="g">{{关键词}}</b></li>
+          <li>{{要点二}}——{{一句话}}</li>
+        </ul>
+      </div>
+
+      <div class="quote">{{金句前半，}}<b>{{金句后半。}}</b></div>
+    </div>
+
+    <div class="foot">
+      <div class="mk"><span class="dot"></span><span>《{{书名}}》· {{栏目}}</span></div>
+      <span class="ai">AI 生成</span>
+      <span>知识卡片 0X / 07</span>
+    </div>
+  </div>
+</div>
+</body>
+</html>
