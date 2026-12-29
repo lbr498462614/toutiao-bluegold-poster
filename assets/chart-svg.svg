@@ -1,0 +1,46 @@
+<!-- 深蓝金海报 · 蓝图线稿折线图模板（viewBox 1276×400，宽高自适应）
+     改法：换 path 的坐标即可；虚线通道、阶段高点、橙色回撤带按需保留或删掉；
+     所有 <text> 改成你的标注（20–22px，颜色 #9fb2c8/#f6dc9c/#ffbd85）。-->
+<svg viewBox="0 0 1276 400" xmlns="http://www.w3.org/2000/svg" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+            <defs>
+              <pattern id="grid" width="58" height="44" patternUnits="userSpaceOnUse">
+                <path d="M58 0 H0 V44" fill="none" stroke="#8fbfe6" stroke-opacity="0.12" stroke-width="1"/>
+              </pattern>
+              <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e8c56a" stop-opacity="0.28"/>
+                <stop offset="1" stop-color="#e8c56a" stop-opacity="0"/>
+              </linearGradient>
+              <filter id="glow" x="-30%" y="-80%" width="160%" height="260%">
+                <feGaussianBlur stdDeviation="5" result="b"/>
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+
+            <rect x="0" y="0" width="1276" height="400" fill="url(#grid)" opacity="0.9"/>
+
+            <!-- 上升通道 -->
+            <line x1="30" y1="300" x2="1100" y2="28" stroke="#e8c56a" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+            <line x1="30" y1="392" x2="1250" y2="84" stroke="#e8c56a" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 8"/>
+
+            <!-- 价格走势面积 -->
+            <path d="M40,350 L120,330 L168,340 L270,282 L320,300 L420,232 L470,252 L580,186 L630,205 L740,140 L790,158 L900,96 L950,112 L1052,44 L1110,90 L1170,150 L1230,168 L1230,400 L40,400 Z" fill="url(#area)"/>
+
+            <!-- 价格走势线 -->
+            <path d="M40,350 L120,330 L168,340 L270,282 L320,300 L420,232 L470,252 L580,186 L630,205 L740,140 L790,158 L900,96 L950,112 L1052,44 L1110,90 L1170,150 L1230,168"
+                  fill="none" stroke="#ecd08a" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" filter="url(#glow)"/>
+
+            <!-- 阶段高点 -->
+            <line x1="900" y1="44" x2="1262" y2="44" stroke="#f0d183" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="8 6"/>
+            <circle cx="1052" cy="44" r="13" fill="none" stroke="#ffb066" stroke-opacity="0.7" stroke-width="1.5"/>
+            <circle cx="1052" cy="44" r="6.5" fill="#ffb066" filter="url(#glow)"/>
+            <text x="1044" y="28" text-anchor="end" font-size="22" fill="#f6dc9c">阶段高点</text>
+
+            <!-- 回撤带 -->
+            <rect x="1052" y="44" width="208" height="50" fill="#ff9b54" fill-opacity="0.16"/>
+            <line x1="1052" y1="94" x2="1260" y2="94" stroke="#ff9b54" stroke-opacity="0.75" stroke-width="1.5" stroke-dasharray="6 5"/>
+            <text x="1154" y="76" text-anchor="middle" font-size="21" font-weight="700" fill="#ffbd85">回撤 8%~12%</text>
+
+            <!-- 说明文字 -->
+            <text x="1236" y="378" text-anchor="end" font-size="20" fill="#9fb2c8">虚线：上升通道下轨 · 跌破下轨 = 卖出信号 B</text>
+            <text x="56" y="64" font-size="20" fill="#7f96b0">方案 A：阶段高点回撤卖出　｜　方案 B：跌破下轨卖出</text>
+          </svg>
