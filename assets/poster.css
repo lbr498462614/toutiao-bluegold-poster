@@ -128,7 +128,6 @@ ul.dl li::before {
 }
 .foot .mk { display:flex; align-items:center; gap:10px; }
 .foot .dot { width:8px; height:8px; background:#e8c56a; transform:rotate(45deg); }
-.foot .ai { border:1px solid rgba(232,197,106,.36); border-radius:999px; padding:2px 12px; font-size:16px; color:rgba(232,197,106,.7); }
 
 /* ============================================================
    封面
