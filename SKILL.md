@@ -1,7 +1,7 @@
 ---
 name: toutiao-bluegold-poster
 description: 头条号深蓝金 · 工程蓝图风知识海报——把一本书或一个概念做成一组 1500×2000（3:4）竖版海报：金色金属浮雕大标题、金色细线双框、蓝图线稿 SVG 图表、底部金句条与「AI 生成」页脚，封面配 AI 生成的金色 3D 主视觉（船锚、天平、罗盘一类），并附微头条文案 md。用于用户说「深蓝金海报」「工程蓝图风」「金色浮雕标题的知识卡片」「像《炒股的智慧》那套深蓝金风格」「按上次那个深蓝金风格做微头条」等请求；不用于极简学术风纸白 3:2 卡片（用 dushuren-toutiao 读书仁头条号），不用于发布到平台或裁剪已有图片。
-version: 1.0.0
+version: 1.1.0
 ---
 
 # 头条号 · 深蓝金工程蓝图风知识海报
@@ -26,26 +26,28 @@ version: 1.0.0
 
 4. **封面主视觉**：`image generate` 画一枚金色 3D 静物（物件与书主题挂钩：船锚、天平、罗盘、钥匙、灯塔、沙漏…），提示词骨架在 `references/版式与规范.md` §5——纯深海军蓝背景、拉丝纯金、居中对称、**绝对不要文字/字母/数字/logo/水印**。
    再用 `image remove-background` 抠成透明 PNG 存到 `generated-images/`。**生成图右下角的 AI 水印抠完会留一块 alpha 残影**：读 alpha 通道把底部残块整条裁掉（如 `anchor-gold-cut.png` 的做法），再在封面 `.hero-anchor img` 用相对路径引用（`../generated-images/xxx-cut.png`）。
+   抠图收尾的做法见下方「实测补丁 · 抠图」——用**软阈值**，别硬切。
    不想 AI 生图时，可用金色线稿 SVG 画主视觉（写法见 `assets/chart-svg.svg`）。
 
 5. **调 zoom 让版面填满 1500×2000**。`.poster` 内边距 82/84/72 → 内容区固定 1332×1846；先在内容页 `<head>` 里写
    `<style>.content { zoom: 1.24; width: 1074.2px; height: 1488.7px; }</style>`（即 width=1332/Z、height=1846/Z）。
-   写完导出，用 `scripts/check_layout.py` 看「内部空档」：报了就是版面偏空 → zoom 调大（0.1 一档）；用 `scripts/check_footer.py` 看页脚：报「失踪」或「压框」→ zoom 调小。上一期各页落在 1.24–1.66 之间（少文字的页 zoom 大）。
+   写完导出，用 `scripts/check_layout.py` 看「内部空档」、`scripts/check_footer.py` 看页脚；zoom 与填充**不是单调关系，只能逐档试**，实测套路见下方「实测补丁 · 调 zoom」。三期各页落在 1.24–1.68 之间（少文字的页 zoom 大）。
+
 
 6. **导出 PNG**：本机 Edge 无头 2 倍 → 3000×4000（窗口 1500×2000）：
 
    ```bash
    EDGE="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
-   OUT="<工作目录>/知识卡片-<书名>"
+   OUT="F:/天翼云盘同步盘/头条/知识卡片-<书名>"
    names=("01-封面" "02-主题B")
    htmls=("card1-cover" "card2-b")
    for i in 0 1; do
      n="${names[$i]}"; h="${htmls[$i]}"
      "$EDGE" --headless=new --disable-gpu --hide-scrollbars --no-first-run --no-default-browser-check \
        --force-device-scale-factor=2 --window-size=1500,2000 \
-       --user-data-dir="<临时目录>/edgehead_x" \
+       --user-data-dir="C:/Users/Administrator/AppData/Local/Temp/edgehead_x" \
        --virtual-time-budget=8000 --screenshot="$OUT/$n.png" \
-       "file://<工作目录>/cards-<书名简称>/$h.html" 2>/dev/null
+       "file:///F:/天翼云盘同步盘/头条/cards-<书名简称>/$h.html" 2>/dev/null
    done
    ```
 
@@ -59,6 +61,36 @@ version: 1.0.0
 8. **写微头条文案 md**：套 `assets/文案模板.md`，700–900 字，配图清单列 7 条，末尾留发布小贴士 + AIGC 标注块（格式照工作目录里最近的 `微头条文案-*.md`）。
 
 9. **交付**：`artifact` 一次交付 7 张 PNG + 文案 md；提醒勾选「内容由 AI 生成」声明（图页脚正好有 `AI 生成` 小标）。
+
+## 实测补丁（《聪明的投资者》《从优秀到卓越》《戴维斯王朝》三期汇总）
+
+三期都照本技能流程走的，照样在下面几处返工；动手前先看。
+
+### 调 zoom：不是单调的，只能逐档试
+
+- 同一页 z 从 1.51 到 1.52，`gap`（内容底到页脚顶）能从 113 掉到 16，再一档又回 88；z 到 1.68 时 `foot_top` 顶到 1993、底部留白为 0，页脚就被挤出画面了。
+- 现写一个临时测量脚本（用完删）：按 z 改 `.content { zoom:z; width:round(1332/z,1)px; height:round(1846/z,1)px }` → Edge 截临时 PNG → PIL 在列 168–2832 内按「亮度 > 110 且该行 > 30 像素」切行块，末块是页脚，`gap = 末块顶 − 倒数第二块底`。
+  - gap 掉到个位数，或 foot_top 逼近 2000（底部留白 = 0）→ 页脚要被挤出，降 zoom 或删一行；
+  - gap 三四百 → 偏空，补内容或加 zoom。
+- 顺便量 h1 块高与「字号 × z」比：接近 → 一行；近乎翻倍 → 已经折行（见下条）。
+- **偏空的页先补模块，再调 zoom**：三期都是 04/06/07（或 05/06/07）偏空，各补一个模块（原话 callout、对照、误区、「今晚就能做」之类）后再统一调 zoom；只加 zoom 会把内容顶到页脚。
+
+### 标题 / 副标题 / 小字断行
+
+- **调高 zoom 之后 h1 会折行或掉孤字**：zoom 一加，`.content` 的 CSS 宽度（1332/z）变窄、字号没变，标题就折行。在该页 `<style>` 里覆盖 `.head h1 { font-size: 60–68px; letter-spacing: 2px }`（80px → 60–68px 能回一行，有时顺手把标题改短几个字）；仍放不下就按语义 `<br>`。**别靠降 zoom 去救标题**（页面又变空）。标题回一行后重新定 zoom。
+- `.sub` 副标题、数字卡 `.d` 说明小字同样会拆词 → 手动 `<br>` 按语义断行，或把说明改短（数字卡 `.d` 控制在 ≤ 10–12 字，例：「3 年平均盈利」）。窄栏里的小卡也一样。
+- 定稿前过一遍：**模块编号连续**（01→02→03，曾漏号成 01→03）、**繁体字换简体**（誰→谁）、**漏字**（「其他机构」写成「外机构」）。
+
+### 抠图：软阈值，不要硬切
+
+- 按 `alpha > 40` 的行块切（行间 gap > 5–6px 算不同块），保留最大块，其余（右下角水印残块）整块置 0；
+- 裁到主体包围盒 + 24px 边距；
+- alpha 用软过渡 `np.clip((al - 55) / (150 - 55), 0, 1)`，**别用硬阈值直切、也别用 MaxFilter 膨胀**（都会在边缘留下方块痕迹）；
+- 抠完把透明图贴在深蓝底上存一张小预览图 `read` 一眼，确认边缘干净、没水印残留。
+
+### 其它
+
+- **每期首句类型别和上一期重复**：上一期用过「数字 + 身份代入」，这一期就换「反差质疑」（或反之）。
 
 ## 易错点
 
