@@ -1,5 +1,13 @@
 # 更新记录
 
+## v1.2.0 · 2026-12-31
+
+去掉页脚的 `AI 生成` 小标（用户要求，配合 Loomy「生成内容标识」里图片水印已关闭）：
+
+- `assets/cover-template.html`、`assets/page-template.html`：删除页脚里的 `<span class="ai">AI 生成</span>`
+- `assets/poster.css`：删除 `.foot .ai` 样式
+- 文档同步：SKILL.md / 版式与规范.md / 文案公式.md / 文案模板.md / README.md 里「页脚含 AI 生成 胶囊」的说明改为「页脚不带 AI 生成 小标」；发布时仍建议勾选平台「内容由 AI 生成」声明
+
 ## v1.1.0 · 2026-12-31
 
 并入《聪明的投资者》《从优秀到卓越》《戴维斯王朝》三期的实测补丁（SKILL.md 新增「实测补丁」一节）：
